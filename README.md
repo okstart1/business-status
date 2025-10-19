@@ -297,6 +297,9 @@ pip install -r requirements.txt --force-reinstall
 docker-compose down -v
 docker-compose up -d
 python init_db.py --with-sample-data
+
+# 8000 is ocuppied
+lsof -ti:8000 | xargs kill -9
 ```
 
 ### Frontend Issues

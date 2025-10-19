@@ -1,12 +1,14 @@
 // User and Authentication Types
 export interface User {
-  id: number;
+  id: string; // UUID from backend
   email: string;
-  name: string;
+  username: string; // Backend uses username, not name
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+  // Optional frontend-only fields
   avatar?: string;
   role?: string;
-  created_at: string;
-  updated_at?: string;
 }
 
 export interface AuthUser extends User {
@@ -19,10 +21,10 @@ export interface LoginRequest {
 }
 
 export interface RegisterRequest {
-  name: string;
+  username: string; // Backend expects username, not name
   email: string;
   password: string;
-  confirmPassword: string;
+  confirmPassword?: string; // Frontend-only for validation
 }
 
 export interface AuthResponse {
@@ -56,7 +58,7 @@ export interface DashboardStats {
 
 export interface DashboardConfig {
   id: string;
-  userId: number;
+  userId: string; // UUID to match backend
   layout: 'grid' | 'list';
   widgets: string[];
   settings: Record<string, any>;
